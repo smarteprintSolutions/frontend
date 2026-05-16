@@ -420,7 +420,7 @@ const ProductDetails = () => {
                                 <div className="space-y-6 px-2">
                                     <h3 className="text-2xl font-black text-slate-900 tracking-tighter">Full Description</h3>
                                     <div 
-                                        dangerouslySetInnerHTML={{ __html: product.description }} 
+                                        dangerouslySetInnerHTML={{ __html: (product.description || "").replace(/<p>wireless(?:&nbsp;| )all-in-one(?:&nbsp;| )printer.*?<\/p>/gi, '').replace(/wireless&nbsp;all-in-one&nbsp;printer.*?everyday&nbsp;document&nbsp;printing/gi, '').replace(/<p>This printer is intended to work only with cartridges.*?<\/p>/gi, '').replace(/<p>This is an HP\+ enabled printer.*?<\/p>/gi, '') }} 
                                         className="text-slate-600 font-medium leading-relaxed text-base md:text-lg prose prose-slate max-w-none first:mt-0" 
                                     />
                                 </div>

@@ -40,11 +40,13 @@ const Checkout = () => {
                     const elements = cloverInstance.elements();
 
                     const styles = {
-                        body: {
+                        input: {
                             fontFamily: 'Inter, sans-serif',
-                            fontSize: '14px',
+                            fontSize: '16px',
                             color: '#0f172a', // slate-900
                             fontWeight: '600',
+                            width: '100%',
+                            padding: '4px 0',
                         },
                         'input::placeholder': {
                             color: '#94a3b8' // slate-400
@@ -185,7 +187,7 @@ const Checkout = () => {
                          <Layers size={14} />
                          Order Details
                       </div>
-                      <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tighter uppercase leading-none">
+                      <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tighter uppercase leading-none">
                         Secure <span className="text-slate-400">Checkout.</span>
                       </h1>
                    </div>
@@ -215,7 +217,7 @@ const Checkout = () => {
                                       <Truck size={24} />
                                    </div>
                                    <div>
-                                      <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Shipping Info</h2>
+                                      <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Shipping Info</h2>
                                       <p className="text-xs font-black text-rose-600 uppercase tracking-widest">Step 01: Address</p>
                                    </div>
                                 </div>
@@ -286,7 +288,7 @@ const Checkout = () => {
                                                             <p className="font-black text-slate-900 uppercase tracking-tight">{rate.service}</p>
                                                             <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">{rate.carrier} • Verified</p>
                                                         </div>
-                                                        <p className="text-xl font-black text-slate-900">${Number(rate.rate).toFixed(2)}</p>
+                                                        <p className="text-lg font-black text-slate-900">${Number(rate.rate).toFixed(2)}</p>
                                                     </div>
                                                 </button>
                                             ))}
@@ -306,7 +308,7 @@ const Checkout = () => {
                                          <ShieldCheck size={24} />
                                       </div>
                                       <div>
-                                         <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Payment Details</h2>
+                                         <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Payment Details</h2>
                                          <p className="text-xs font-black text-rose-600 uppercase tracking-widest">Step 02: Secure Payment</p>
                                       </div>
                                    </div>
@@ -319,22 +321,22 @@ const Checkout = () => {
                                         <div className="grid grid-cols-1 gap-6">
                                            <div className="space-y-2">
                                               <p className="text-[9px] font-black text-slate-300 uppercase tracking-widest mb-2">Card Number</p>
-                                              <div className="px-6 py-4 bg-slate-50 border-2 border-transparent rounded-2xl focus-within:bg-white focus-within:border-rose-600 transition-all">
-                                                 <div id="card-number" className="h-6"></div>
+                                              <div className="px-4 py-3 bg-slate-50 border-2 border-transparent rounded-xl focus-within:bg-white focus-within:border-rose-600 transition-all">
+                                                 <div id="card-number" className="w-full h-6 block relative z-10"></div>
                                               </div>
                                            </div>
                                            <div className="grid grid-cols-3 gap-4">
                                               <div>
                                                  <p className="text-[9px] font-black text-slate-300 uppercase tracking-widest mb-2">Expiry</p>
-                                                 <div className="px-6 py-4 bg-slate-50 border-2 border-transparent rounded-2xl"><div id="card-date" className="h-6"></div></div>
+                                                 <div className="px-4 py-3 bg-slate-50 border-2 border-transparent rounded-xl focus-within:bg-white focus-within:border-rose-600 transition-all"><div id="card-date" className="w-full h-6 block relative z-10"></div></div>
                                               </div>
                                               <div>
                                                  <p className="text-[9px] font-black text-slate-300 uppercase tracking-widest mb-2">CVV</p>
-                                                 <div className="px-6 py-4 bg-slate-50 border-2 border-transparent rounded-2xl"><div id="card-cvv" className="h-6"></div></div>
+                                                 <div className="px-4 py-3 bg-slate-50 border-2 border-transparent rounded-xl focus-within:bg-white focus-within:border-rose-600 transition-all"><div id="card-cvv" className="w-full h-6 block relative z-10"></div></div>
                                               </div>
                                               <div>
                                                  <p className="text-[9px] font-black text-slate-300 uppercase tracking-widest mb-2">Zip Code</p>
-                                                 <div className="px-6 py-4 bg-slate-50 border-2 border-transparent rounded-2xl"><div id="card-postal-code" className="h-6"></div></div>
+                                                 <div className="px-4 py-3 bg-slate-50 border-2 border-transparent rounded-xl focus-within:bg-white focus-within:border-rose-600 transition-all"><div id="card-postal-code" className="w-full h-6 block relative z-10"></div></div>
                                               </div>
                                            </div>
                                         </div>
@@ -366,7 +368,7 @@ const Checkout = () => {
                         <div className="bg-white p-10 rounded-[3rem] border border-slate-100 shadow-xl shadow-slate-200/20 h-fit">
                            <div className="flex items-center gap-3 mb-10">
                               <Zap size={20} className="text-rose-600 fill-current" />
-                              <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight">Order Summary</h3>
+                              <h3 className="text-lg font-black text-slate-900 uppercase tracking-tight">Order Summary</h3>
                            </div>
                            
                            <div className="space-y-4">
@@ -385,7 +387,7 @@ const Checkout = () => {
                               <div className="my-6 h-[2px] bg-slate-50" />
                               <div className="flex justify-between items-end">
                                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-rose-600">Total Amount</span>
-                                 <span className="text-4xl font-black text-slate-900 tracking-tighter">${totalPrice.toFixed(2)}</span>
+                                 <span className="text-3xl font-black text-slate-900 tracking-tighter">${totalPrice.toFixed(2)}</span>
                               </div>
                            </div>
                            
