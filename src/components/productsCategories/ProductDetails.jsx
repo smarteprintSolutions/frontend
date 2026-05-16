@@ -156,6 +156,20 @@ const ProductDetails = () => {
         ? product.images.map(img => img.startsWith('http') ? img : `${import.meta.env.VITE_API_URL.replace('/api', '')}${img}`)
         : ["/printer-without-bg.png"];
 
+    const cleanDescription = (product.description || "")
+        .replace(/<p>wireless(?:&nbsp;| )all-in-one(?:&nbsp;| )printer.*?<\/p>/gi, '')
+        .replace(/wireless&nbsp;all-in-one&nbsp;printer.*?everyday&nbsp;document&nbsp;printing/gi, '')
+        .replace(/<p>This printer is intended to work only with cartridges.*?<\/p>/gi, '')
+        .replace(/<p>This is an HP\+ enabled printer.*?<\/p>/gi, '')
+        .replace(/<p>[^<]*Fast, reliable and high-quality printing solution.*?<\/p>/gi, '')
+        .replace(/Fast, reliable and high-quality printing solution for your home and office needs\.?/gi, '')
+        .replace(/<p>[^<]*Increase productivity with this high-performance.*?<\/p>/gi, '')
+        .replace(/Increase productivity with this high-performance black-and-white printer in an award-winning compact design\.?/gi, '')
+        .replace(/<p>[^<]*Experience fast two-sided printing and reliable Wi-Fi.*?<\/p>/gi, '')
+        .replace(/Experience fast two-sided printing and reliable Wi-Fi with self-reset.*?most trusted printer brand\.?/gi, '')
+        .replace(/<p>[^<]*HP(?:'|’)?s wireless all-in-one color photo printer.*?<\/p>/gi, '')
+        .replace(/HP(?:'|’)?s wireless all-in-one color photo printer.*?borderless photos\.?/gi, '');
+
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/20">
             <SEO
@@ -420,7 +434,7 @@ const ProductDetails = () => {
                                 <div className="space-y-6 px-2">
                                     <h3 className="text-2xl font-black text-slate-900 tracking-tighter">Full Description</h3>
                                     <div 
-                                        dangerouslySetInnerHTML={{ __html: (product.description || "").replace(/<p>wireless(?:&nbsp;| )all-in-one(?:&nbsp;| )printer.*?<\/p>/gi, '').replace(/wireless&nbsp;all-in-one&nbsp;printer.*?everyday&nbsp;document&nbsp;printing/gi, '').replace(/<p>This printer is intended to work only with cartridges.*?<\/p>/gi, '').replace(/<p>This is an HP\+ enabled printer.*?<\/p>/gi, '') }} 
+                                        dangerouslySetInnerHTML={{ __html: cleanDescription }} 
                                         className="text-slate-600 font-medium leading-relaxed text-base md:text-lg prose prose-slate max-w-none first:mt-0" 
                                     />
                                 </div>

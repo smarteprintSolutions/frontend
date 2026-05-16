@@ -49,11 +49,19 @@ const FeaturedProducts = () => {
                         const isEven = index % 2 === 0;
                         
                         // Clean up unwanted SEO text from the description
-                        const cleanDescription = (product.description || "Fast, reliable and high-quality printing solution for your home and office needs.")
+                        const cleanDescription = (product.description || "")
                             .replace(/<p>wireless(?:&nbsp;| )all-in-one(?:&nbsp;| )printer.*?<\/p>/gi, '')
                             .replace(/wireless&nbsp;all-in-one&nbsp;printer.*?everyday&nbsp;document&nbsp;printing/gi, '')
                             .replace(/<p>This printer is intended to work only with cartridges.*?<\/p>/gi, '')
-                            .replace(/<p>This is an HP\+ enabled printer.*?<\/p>/gi, '');
+                            .replace(/<p>This is an HP\+ enabled printer.*?<\/p>/gi, '')
+                            .replace(/<p>[^<]*Fast, reliable and high-quality printing solution.*?<\/p>/gi, '')
+                            .replace(/Fast, reliable and high-quality printing solution for your home and office needs\.?/gi, '')
+                            .replace(/<p>[^<]*Increase productivity with this high-performance.*?<\/p>/gi, '')
+                            .replace(/Increase productivity with this high-performance black-and-white printer in an award-winning compact design\.?/gi, '')
+                            .replace(/<p>[^<]*Experience fast two-sided printing and reliable Wi-Fi.*?<\/p>/gi, '')
+                            .replace(/Experience fast two-sided printing and reliable Wi-Fi with self-reset.*?most trusted printer brand\.?/gi, '')
+                            .replace(/<p>[^<]*HP(?:'|’)?s wireless all-in-one color photo printer.*?<\/p>/gi, '')
+                            .replace(/HP(?:'|’)?s wireless all-in-one color photo printer.*?borderless photos\.?/gi, '');
                         
                         return (
                             <div 
